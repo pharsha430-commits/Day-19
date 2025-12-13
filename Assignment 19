@@ -36,6 +36,7 @@ public class Screenshoot_Assignment {
 package selepractice;
 
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
 
 import java.io.File;
 import java.io.IOException;
@@ -55,17 +56,35 @@ public class Screenshoot_Assignment {
 		String url = "https://www.saucedemo.com/";
 		String path = "C:\\Users\\ADMIN\\eclipse-workspace\\selepractice\\Screenshot\\fullpic.png";
 		driver.get(url);
+		
+		WebElement userName, passWord, btn1;
+		String userID = "user-name";
+		String user = "User_login";
+		String passkeyID = "password";
+		String credential = "passWord";
+		String buttonId = "login-button";
+		String btn = "login";
+		userName = driver.findElement(By.id(userID));
+		passWord = driver.findElement(By.id(passkeyID));
+		btn1 = driver.findElement(By.id(buttonId));
+		
+		Actions mouseAction = new Actions (driver);
+		mouseAction.moveToElement(userName).click().sendKeys(user).perform();
+		mouseAction.moveToElement(passWord).click().sendKeys(credential).perform();
+		mouseAction.moveToElement(btn1).click().sendKeys(btn).perform();
+		
+		
+		
+		
 		TakesScreenshot screenshot = (TakesScreenshot) driver;
 		//WebElement element = driver.findElement(By.id("login-button"));
 		File src = screenshot.getScreenshotAs(OutputType.FILE);
 		File dest = new File (path);
 		FileUtils.copyFile(src, dest); 
 		
-		
-		
 
 	}
 
 }
 
- Navigate to https://www.saucedemo.com/, take screenshot if login fails (input with invalid credentials)
+
